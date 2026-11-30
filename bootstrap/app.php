@@ -44,4 +44,16 @@ return Application::configure(basePath: dirname(__DIR__))
                 ],404);
             }
         });
+
+        // $exceptions->render(
+        //     function(Throwable $e, Request $request){
+        //         if($request->is('api/*')){
+        //             return response()->json([
+        //                 'success' => false,
+        //                 'code' => 500,
+        //                 'message' => "Internal server error"
+        //             ],500);
+        //         }
+        //     }
+        // );
     })->create();

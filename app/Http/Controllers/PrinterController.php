@@ -2,18 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\FileRequest;
 use App\Services\PrinterService;
-use Illuminate\Http\Request;
 
 class PrinterController extends Controller{
     public function __construct(private PrinterService $printer_service){}
 
-    public function print(Request $request)
+    public function print(FileRequest $request)
     {
-        $validated = $request->validate([
-            'sender' => 'required|string',
-            'file' => 'required|string'
-        ]);
+        $validated = $request->validated();
 
         $pesan = $this->printer_service->print($validated['format'], $validated['file']);
 

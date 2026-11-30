@@ -23,4 +23,19 @@ class SiswaService {
 
         return $siswa;
     }
+
+    public function show(string $id)
+    {
+        return $this->siswa_repostitory->show($id);
+    }
+
+    public function update(array $data, string $id)
+    {
+        return $this->siswa_repostitory->update($data,$id);
+    }
+
+    public function delete(string $id)
+    {
+        return $this->siswa_repostitory->delete($id);
+    }
 }

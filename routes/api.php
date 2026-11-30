@@ -7,8 +7,7 @@ use App\Http\Controllers\SiswaExportController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('siswas', [SiswaController::class,'getAll']);
-Route::post('siswas',[SiswaController::class, 'store']);
+Route::apiResource('siswas', SiswaController::class);
 
 Route::get('siswas/export',[SiswaExportController::class,'export']);
 Route::get('sends',[SenderController::class,'send']);
