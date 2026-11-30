@@ -7,7 +7,7 @@ use App\Models\Siswa;
 
 class SiswaRepository implements SiswaRepositoryInterface{
 
-    protected function getByid(string $id)
+    private function getByid(string $id)
     {
         return Siswa::findOrFail($id);
     }
