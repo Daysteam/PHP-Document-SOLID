@@ -48,14 +48,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // 400: invalid request
         $exceptions->render(
             function (InvalidArgumentException $e, Request $request) {
-
                 if ($request->is('api/*')) {
-
-                    Log::warning('Invalid Argument Exception', [
-                        'message' => $e->getMessage(),
-                        'url' => $request->fullUrl(),
-                    ]);
-
                     return response()->json([
                         'success' => false,
                         'code' => 400,
@@ -68,9 +61,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(
             function(Throwable $e, Request $request){
                 if($request->is('api/*')){
-                    Log::warning('Invalid Argument Exception', [
-                        'message' => $e->getMessage(),
-                        'url' => $request->fullUrl(),
+                    Log::warning('Internal Server Error',[
+                        'exception' => get_class($e),
+                        'message'   => $e->getMessage(),
+                        'file'      => $e->getFile(),
+                        'line'      => $e->getLine(),
+                        'url'       => $request->fullUrl(),
+                        'method'    => $request->method(),
                     ]);
                     return response()->json([
                         'success' => false,
