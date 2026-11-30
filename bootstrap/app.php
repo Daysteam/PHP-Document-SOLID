@@ -5,6 +5,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Illuminate\Support\Str;
 
@@ -44,16 +45,40 @@ return Application::configure(basePath: dirname(__DIR__))
                 ],404);
             }
         });
+        // 400: invalid request
+        $exceptions->render(
+            function (InvalidArgumentException $e, Request $request) {
 
-        // $exceptions->render(
-        //     function(Throwable $e, Request $request){
-        //         if($request->is('api/*')){
-        //             return response()->json([
-        //                 'success' => false,
-        //                 'code' => 500,
-        //                 'message' => "Internal server error"
-        //             ],500);
-        //         }
-        //     }
-        // );
+                if ($request->is('api/*')) {
+
+                    Log::warning('Invalid Argument Exception', [
+                        'message' => $e->getMessage(),
+                        'url' => $request->fullUrl(),
+                    ]);
+
+                    return response()->json([
+                        'success' => false,
+                        'code' => 400,
+                        'message' => $e->getMessage()
+                    ], 400);
+                }
+            }
+        );
+        // 500: internal server error
+        $exceptions->render(
+            function(Throwable $e, Request $request){
+                if($request->is('api/*')){
+                    Log::warning('Invalid Argument Exception', [
+                        'message' => $e->getMessage(),
+                        'url' => $request->fullUrl(),
+                    ]);
+                    return response()->json([
+                        'success' => false,
+                        'code' => 500,
+                        'message' => "Internal server error"
+                    ],500);
+                }
+            }
+        );
+        
     })->create();

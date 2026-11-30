@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\FileRequest;
+use App\Http\Requests\PrinterRequest;
 use App\Services\PrinterService;
 
 class PrinterController extends Controller{
     public function __construct(private PrinterService $printer_service){}
 
-    public function print(FileRequest $request)
+    public function print(PrinterRequest $request)
     {
         $validated = $request->validated();
 
