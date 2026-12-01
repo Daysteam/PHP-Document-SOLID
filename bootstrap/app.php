@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\Response;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -58,24 +59,25 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         );
         // 500: internal server error
-        $exceptions->render(
-            function(Throwable $e, Request $request){
-                if($request->is('api/*')){
-                    Log::warning('Internal Server Error',[
-                        'exception' => get_class($e),
-                        'message'   => $e->getMessage(),
-                        'file'      => $e->getFile(),
-                        'line'      => $e->getLine(),
-                        'url'       => $request->fullUrl(),
-                        'method'    => $request->method(),
-                    ]);
-                    return response()->json([
-                        'success' => false,
-                        'code' => 500,
-                        'message' => "Internal server error"
-                    ],500);
-                }
+        $exceptions->respond(function(Response $response, Throwable $e, Request $request){
+            if($request->is('api/*') && $response->getStatusCode() >= 500){
+                
+                Log::warning('Internal Server Error: ' . $e->getMessage(),
+                [
+                    'exception' => get_class($e),
+                    'file' => $e->getFile(),
+                    'line' => $e->getLine()
+                ]);
+
+                return response()->json([
+                    'success' => false,
+                    'code' => 500,
+                    'message' => 'Internal Server Error'
+                ],500);
             }
-        );
+
+            return $response;
+        });
+        
         
     })->create();
