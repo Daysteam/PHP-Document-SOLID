@@ -2,30 +2,32 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateSiswaRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
+        $required = $this->isMethod('put') ? 'required' : 'sometimes';
+
         return [
-            'nama' => 'sometimes|string',
-            'kelas' => 'sometimes|string',
-            'jurusan' => 'sometimes|string'
+            'nama' => "$required|string|min:5|max:20",
+            'kelas' => "$required|string|max:10",
+            'jurusan' => "$required|string|max:10"
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'nama.required' => 'Nama wajib diisi ketika menggunakan PUT.',
+            'kelas.required' => 'Kelas wajib diisi ketika menggunakan PUT.',
+            'jurusan.required' => 'Jurusan wajib diisi ketika menggunakan PUT.',
         ];
     }
 }

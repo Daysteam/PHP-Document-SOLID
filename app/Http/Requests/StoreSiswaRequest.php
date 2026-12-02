@@ -28,4 +28,13 @@ class StoreSiswaRequest extends FormRequest
             'jurusan' => 'required|string'
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'nama.required' => 'Nama wajib diisi ketika menggunakan PUT.',
+            'kelas.required' => 'Kelas wajib diisi ketika menggunakan PUT.',
+            'jurusan.required' => 'Jurusan wajib diisi ketika menggunakan PUT.',
+        ];
+    }
 }
