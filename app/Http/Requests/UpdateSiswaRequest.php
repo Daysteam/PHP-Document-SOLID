@@ -25,9 +25,9 @@ class UpdateSiswaRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'nama.required' => 'Nama wajib diisi ketika menggunakan PUT.',
-            'kelas.required' => 'Kelas wajib diisi ketika menggunakan PUT.',
-            'jurusan.required' => 'Jurusan wajib diisi ketika menggunakan PUT.',
+            'nama.required' => 'Nama wajib diisi.',
+            'kelas.required' => 'Kelas wajib diisi.',
+            'jurusan.required' => 'Jurusan wajib diisi.',
         ];
     }
 }
