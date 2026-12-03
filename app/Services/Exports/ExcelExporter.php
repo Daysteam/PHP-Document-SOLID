@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Exports;
+namespace App\Services\Exports;
 
 use App\Contracts\Interfaces\SiswaExporterInterface;
 
